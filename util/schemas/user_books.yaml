@@ -1,0 +1,26 @@
+entity: user_books
+roots:
+  user_books:
+    cardinality: list
+    args:
+      where: true
+      limit: true
+      offset: true
+      order_by: true
+      distinct_on: true
+fields:
+  user_id: int
+  book: books
+  book_id: int
+  rating: numeric
+  read_count: int
+  review: str
+  user_book_status: user_book_statuses
+  edition: editions
+  edition_id: int
+  likes_count: int
+
+operators:
+  int: ["_eq", "_neq", "_gt", "_lt", "_gte", "_lte"]
+  str: ["_eq", "_neq", "_like", "_ilike"]
+  numeric: ["_eq", "_neq", "_gt", "_lt", "_gte", "_lte"]

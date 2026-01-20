@@ -1,0 +1,24 @@
+entity: contributions
+roots:
+    contributions:
+      cardinality: list
+      args:
+        where: true
+        limit: true
+        offset: true
+        order_by: true
+        distinct_on: true
+fields:
+  id: bigint
+  author: authors
+  author_id: int
+  book: books
+  contributable_type: str
+  contribution: str
+  compilation: bool
+
+operators:
+  int: ["_eq", "_neq", "_gt", "_lt", "_gte", "_lte"]
+  bigint: ["_eq", "_neq", "_gt", "_lt", "_gte", "_lte"]
+  str: ["_eq", "_neq", "_like", "_ilike"]
+  bool: ["_eq", "_neq"]

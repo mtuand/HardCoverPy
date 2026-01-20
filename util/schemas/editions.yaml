@@ -1,0 +1,28 @@
+entity: editions
+roots:
+  editions:
+    cardinality: list
+    args:
+      where: true
+      limit: true
+      offset: true
+      order_by: true
+      distinct_on: true
+fields:
+  id: int
+  book: books
+  book_id: int
+  edition_format: str
+  edition_information: str
+  isbn_10: str
+  isbn_13: str
+  release_date: date
+  title: str
+  subtitle: str
+  users_count: int
+  users_read_count: int
+
+operators:
+  int: ["_eq", "_neq", "_gt", "_lt", "_gte", "_lte"]
+  str: ["_eq", "_neq", "_like", "_ilike"]
+  date:  ["_eq", "_neq", "_gt", "_lt", "_gte", "_lte"]

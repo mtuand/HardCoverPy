@@ -1,0 +1,5 @@
+entity: user_book_statuses
+fields:
+  status: str
+operators:
+  str: ["_eq", "_neq", "_like", "_ilike"]

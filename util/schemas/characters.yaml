@@ -1,0 +1,28 @@
+entity: characters
+roots:
+  characters:
+    cardinality: list
+    args:
+      where: true
+      limit: true
+      offset: true
+      order_by: true
+      distinct_on: true
+fields:
+  id: bigint
+  name: str
+  biography: str
+  books_count: int
+  canonical: characters
+  canonical_id: int
+  has_disability: bool
+  is_lgbtq: bool
+  is_poc: bool
+  book_characters: book_characters
+
+operators:
+  int: ["_eq", "_neq", "_gt", "_lt", "_gte", "_lte"]
+  bigint: ["_eq", "_neq", "_gt", "_lt", "_gte", "_lte"]
+  str: ["_eq", "_neq", "_like", "_ilike"]
+  date:  ["_eq", "_neq", "_gt", "_lt", "_gte", "_lte"]
+  bool: ["_eq", "_neq"]

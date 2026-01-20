@@ -1,0 +1,28 @@
+entity: users
+roots:
+  me:
+    cardinality: single
+    args:
+      where: false
+      limit: false
+      offset: false
+      order_by: false
+      distinct_on: false
+  users:
+    cardinality: list
+    args:
+      where: true
+      limit: true
+      offset: true
+      order_by: true
+      distinct_on: false
+fields:
+  id: int
+  username: citext
+  books_count: int
+  followers_count: int
+  followed_users_count: int
+operators:
+  int: ["_eq", "_neq", "_gt", "_lt", "_gte", "_lte"]
+  str: ["_eq", "_neq", "_like", "_ilike"]
+  citext: ["_eq", "_neq", "_like", "_ilike"]

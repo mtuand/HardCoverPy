@@ -1,0 +1,35 @@
+entity: books
+roots:
+  book:
+    cardinality: list
+    args:
+      where: true
+      limit: true
+      offset: true
+      order_by: true
+      distinct_on: true
+  books:
+    cardinality: list
+    args:
+      where: true
+      limit: true
+      offset: true
+      order_by: true
+      distinct_on: true
+fields:
+  id: int
+  title: str
+  subtitle: str
+  reviews_count: int
+  release_date: date
+  canonical: books
+  description: str
+  pages: int
+  users_read_count: int
+  rating: int
+  compilation: bool
+operators:
+  int: ["_eq", "_neq", "_gt", "_lt", "_gte", "_lte"]
+  str: ["_eq", "_neq", "_like", "_ilike"]
+  date:  ["_eq", "_neq", "_gt", "_lt", "_gte", "_lte"]
+  bool: ["_eq", "_neq"]

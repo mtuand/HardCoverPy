@@ -1,0 +1,23 @@
+entity: book_characters
+roots:
+  book_characters:
+    cardinality: list
+    args:
+      where: true
+      limit: true
+      offset: true
+      order_by: true
+      distinct_on: true
+fields:
+  book: books
+  book_id: int
+  character: characters
+  character_id: bigint
+  only_mentioned: bool
+  spoiler: bool
+
+operators:
+  int: ["_eq", "_neq", "_gt", "_lt", "_gte", "_lte"]
+  bigint: ["_eq", "_neq", "_gt", "_lt", "_gte", "_lte"]
+  str: ["_eq", "_neq", "_like", "_ilike"]
+  bool: ["_eq", "_neq"]

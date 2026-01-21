@@ -1,8 +1,7 @@
-from pydantic import BaseModel
-from typing import Optional, List
-from datetime import date
-from authors import AuthorModel
-from contributions import ContributionModel
+from pydantic import BaseModel, ConfigDict
+from typing import Optional, List, TYPE_CHECKING
+if TYPE_CHECKING:
+    from .contributions import ContributionModel
 
 class BookModel(BaseModel):
     id: Optional[int] = None
@@ -12,11 +11,11 @@ class BookModel(BaseModel):
     description: Optional[str] = None
     alternative_titles: Optional[List[str]] = None
     activities_count: Optional[int] = None
-    release_date: Optional[date] = None
+    release_date: Optional[str] = None
     pages: Optional[int] = None
-    contributions: Optional[ContributionModel] = None
+    contributions: Optional["ContributionModel"] = None
 
-    class Config:
-        extra = "ignore"  # ignore fields we don’t know about yet
-    
-BookModel.model_rebuild()
+    model_config = ConfigDict(
+        from_attributes=True,
+        extra="ignore"
+    )

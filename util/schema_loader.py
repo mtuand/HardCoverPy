@@ -30,7 +30,6 @@ class SchemaLoader:
         for file in self.schema_dir.glob("*.yaml"):
             with open(file, "r") as f:
                 data = yaml.safe_load(f)
-
             entity_name = data["entity"]
             if "roots" in data:
                 for root_name, r in data["roots"].items():
@@ -106,19 +105,6 @@ class SchemaLoader:
             return all_operators.allowed_operators
         return all_operators
     
-    
-    def get_field_def(self, entity_name: str, field_name: str) -> dict | None:
-        """
-        Returns the yaml defined data type for given field.
-        Example: 'username' -> 'str'
-        """
-        return (
-            self.schemas
-            .get(entity_name, {})
-            .get("fields", {})
-            .get(field_name)
-        )
-
     def get_field_graphql_type(
         self,
         entity_name: str,

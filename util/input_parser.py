@@ -177,10 +177,11 @@ class InputParser:
         
         return valid_filters
     
-    def validate_order_by(self, valid_fields: List, distinct_on: List[Tuple]):
+    def validate_order_by(self, valid_fields: List, order_by: List[Tuple]):
+        # TODO handle nested order_by fields
         invalid = []
         valid = []
-        for field, dir in distinct_on:
+        for field, dir in order_by:
             if field in valid_fields and dir in ["asc", "desc"]:
                 valid.append((field,dir))
             else:
@@ -190,6 +191,7 @@ class InputParser:
         return valid
     
     def validate_distinct_on(self, valid_fields: List, distinct_on = List):
+        # TODO handle nested distinct_on fields
         invalid = []
         valid = []
         for field in distinct_on:

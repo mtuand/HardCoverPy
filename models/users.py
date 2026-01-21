@@ -1,4 +1,4 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
 from typing import Optional
 
 class UserModel(BaseModel):
@@ -8,5 +8,7 @@ class UserModel(BaseModel):
     followers_count: Optional[int] = None
     followed_users_count: Optional[int] = None
 
-    class Config:
-        extra = "ignore"  # ignore fields we don’t know about yet
+    model_config = ConfigDict(
+        from_attributes=True,
+        extra="ignore"
+    )

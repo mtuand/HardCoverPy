@@ -1,5 +1,5 @@
 from typing import List, Optional
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
 
 
 class CharacterModel(BaseModel):
@@ -12,8 +12,8 @@ class CharacterModel(BaseModel):
     has_disability: Optional[bool] = None
     is_lgbtq: Optional[bool] = None
     is_poc: Optional[bool] = None
-
-    class Config:
-        extra = "ignore"  # ignore fields we don’t know about yet
-
-CharacterModel.model_rebuild()
+    
+    model_config = ConfigDict(
+        from_attributes=True,
+        extra="ignore"
+    )

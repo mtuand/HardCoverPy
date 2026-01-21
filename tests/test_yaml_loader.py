@@ -1,5 +1,5 @@
 import pytest
-from util.schema_loader import SchemaLoader
+from hardcover.util.schema_loader import SchemaLoader
 from datetime import date
 
 @pytest.fixture

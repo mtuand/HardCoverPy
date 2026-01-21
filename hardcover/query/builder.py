@@ -1,9 +1,9 @@
 # queries.py
 import logging
 from typing import Any, Dict
-from util.input_parser import InputParser
-from util.schema_loader import SchemaLoader
-from query.queryspec import QuerySpec
+from hardcover.util.input_parser import InputParser
+from hardcover.util.schema_loader import SchemaLoader
+from hardcover.query.queryspec import QuerySpec
 
 logger = logging.getLogger(__name__)
 class QueryBuilder:

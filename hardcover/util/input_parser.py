@@ -1,5 +1,5 @@
 from typing import List, Dict, Any, Set, Tuple
-from util.schema_loader import SchemaLoader
+from hardcover.util.schema_loader import SchemaLoader
 from datetime import datetime, date
 
 class InputParser:

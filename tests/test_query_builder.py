@@ -1,6 +1,6 @@
 import pytest
-from query.builder import QueryBuilder, QuerySpec
-from util.schema_loader import SchemaLoader
+from hardcover.query.builder import QueryBuilder, QuerySpec
+from hardcover.util.schema_loader import SchemaLoader
 from datetime import date
 
 @pytest.fixture

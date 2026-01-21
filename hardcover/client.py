@@ -1,12 +1,14 @@
-from transport import TransportLayer
-from query.queryspec import QuerySpec
-from query.builder import QueryBuilder
-from models.users import UserModel
-from models.characters import CharacterModel
-from models.book_characters import BookCharactersModel
-from models.authors import AuthorModel
-from models.contributions import ContributionModel
-from models.editions import EditionsModel
+from hardcover.transport import TransportLayer
+from hardcover.query.queryspec import QuerySpec
+from hardcover.query.builder import QueryBuilder
+from hardcover.models.users import UserModel
+from hardcover.models.characters import CharacterModel
+from hardcover.models.book_characters import BookCharactersModel
+from hardcover.models.authors import AuthorModel
+from hardcover.models.contributions import ContributionModel
+from hardcover.models.editions import EditionsModel
+from hardcover.models.books import BookModel
+from hardcover.models.user_books import UserBooksModel
 
 class HardCoverClient:
     def __init__(self):
@@ -67,7 +69,8 @@ class HardCoverClient:
         q, v = self.query.compile(spec)
         # --- Step 3: Execute query ---
         result = self.transporter.execute(q, v)
-        return result
+        books = [BookModel.model_validate(r) for r in result[spec.root]]
+        return books
     
     def get_user_books(self, filters=None, fields=None, order_by=None, distinct_on=None, limit=None, offset=None):
         if ("user_id", "_eq", self.user_id) not in filters:
@@ -87,7 +90,8 @@ class HardCoverClient:
         q, v = self.query.compile(spec)
         # --- Step 3: Execute query ---
         result = self.transporter.execute(q, v)
-        return result
+        user_books = [UserBooksModel.model_validate(r) for r in result[spec.root]]
+        return user_books
     
     def get_authors(self, filters=None, fields=None, order_by=None, distinct_on=None, limit=None, offset=None):
         spec = QuerySpec(

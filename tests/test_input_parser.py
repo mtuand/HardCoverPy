@@ -1,6 +1,6 @@
 import pytest
-from util.input_parser import InputParser
-from util.schema_loader import SchemaLoader
+from hardcover.util.input_parser import InputParser
+from hardcover.util.schema_loader import SchemaLoader
 from datetime import date
 
 @pytest.fixture

@@ -1,6 +1,6 @@
 from unittest.mock import patch
-from client import HardCoverClient
-from models.users import UserModel
+from hardcover.client import HardCoverClient
+from hardcover.models.users import UserModel
 
 def test_hardcoverclient_get_me():
     # Fake API response for 'me'
@@ -11,7 +11,7 @@ def test_hardcoverclient_get_me():
     }
 
     # Patch TransportLayer.execute **before** creating the client
-    with patch("client.TransportLayer.execute", return_value=fake_me_response):
+    with patch("hardcover.client.TransportLayer.execute", return_value=fake_me_response):
         client = HardCoverClient()  # __init__ calls get_me() internally
 
         # Assert user_id is set correctly

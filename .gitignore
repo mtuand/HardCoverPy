@@ -20,3 +20,7 @@ htmlcov/
 
 # Secrets
 *.env
+
+# Editable install / build artifacts
+*.egg-info/
+*.egg

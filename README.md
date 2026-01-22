@@ -76,8 +76,7 @@ This library is a **beta client** for the HardCover GraphQL API. Since the API i
 ``` bash
 # Clone the repo
 git clone https://github.com/mtuand/HardCoverPy.git
-
-cd HardCover
+cd HardCoverPy
 
 # Create virtual environment
 python3 -m venv venv
@@ -85,6 +84,9 @@ source venv/bin/activate
 
 # Install dependencies
 pip install -r requirements.txt
+
+# Install the library in editable mode
+pip install -e .
 ```
 
 > Create a .env file based on .env.example with your API Key:
